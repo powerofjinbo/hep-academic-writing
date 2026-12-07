@@ -1,262 +1,356 @@
 ---
-name: hep-paper-writing
-description: Draft, restructure and polish experimental or phenomenological high-energy-physics papers (hep-ph, hep-ex, ML for HEP) in the clear, story-driven style of five papers by Daniel Whiteson's group, with one central question, ideas layered from familiar to new, plain sentences with the verb up front, results as numbers against a baseline, and figures and captions that carry the evidence. Use it whenever the user drafts or revises any part of a physics paper, thesis chapter or proceedings (title, abstract, introduction, methods, results, conclusions, captions, figure plans, outlines), asks to make physics writing clearer or better organized, says a draft has no story, wants notes (including notes written in Chinese) turned into English paper text, or asks for feedback on a draft or a figure, even without naming this skill.
+name: hep-academic-writing
+description: Draft, restructure and polish experimental, phenomenological and ML-for-HEP papers, thesis chapters and proceedings so that they read as a physicist wrote them, with a clear architecture, a human voice, neither stiff academic prose nor a string of short sentences, and results told as a story with few numbers in the text. Built on seventeen papers by Daniel Whiteson's group and Andre Frankenthal. Use it whenever the user drafts or revises any part of a physics paper (title, outline, abstract, introduction, methods, results, captions, conclusions), says a draft has no story or is hard to follow, asks to make physics writing clearer, less machine-like or less of a list of numbers, asks for Andre Frankenthal's style ("in Andre's style") or that of Whiteson's group, works on a paper co-authored with either, wants notes (also in Chinese) turned into English text, or wants feedback on a draft or a figure, even without naming this skill. It replaces hep-paper-writing and andre-paper-writing.
 ---
 
-# Writing HEP papers with a clear story
+# Writing physics papers the way physicists write them
 
-This skill captures how five experimental and phenomenological HEP papers from Daniel Whiteson's group (UC Irvine) make complex work easy to follow. Use it to plan, draft, restructure or edit any part of a paper. The numbers below were measured on these papers, and every quote is verbatim.
+## 1. What this skill is
 
-| Tag | Paper |
+This skill describes how physicists lay out a paper and word it, and gives procedures for drafting, restructuring and polishing in that manner. It rests on seventeen papers, measured with one tool and read by hand (sixteen in full, the 37,000-word review in part): twelve of Daniel Whiteson's group (W) and five documents whose writing Andre Frankenthal led (F), both at UC Irvine.
+
+| Era | Papers (`references/corpus-and-measurements.md` gives their genres) |
 |---|---|
-| TOP | Tong, Corcoran, Fieg, Fenton, Whiteson, *New Physics in Single Resonant Top Quarks*, arXiv:2311.00121 |
-| CHARM | Whiteson, *The era of charmed resonance searches at the LHC*, arXiv:2609.32054 |
-| TIME | Fieg, Fox, Zhang, Ghosh, Varada, Whiteson, *Time-dependent signals of new physics at the LHC*, arXiv:2605.11071 |
-| HNL | Feng, Hewitt, La Rocco, Whiteson, *Characterizing Heavy Neutral Leptons: ...*, arXiv:2510.16107 |
-| TRACK | Miller et al., *Fast and Precise Track Fitting with Machine Learning*, arXiv:2505.02937 |
+| Early, before 2023 | W_UNCERT, W_TRIBOSON (2021); A_SAC (2018) and A_PROC (2019), Frankenthal's own voice |
+| Letters, 2023 | A_IDM, A_ETA (CMS letters) |
+| Middle, 2023 to 2024 | W_TOP, W_MONOW, W_MUONISO, W_QUIRK, W_CALOSIM; A_SCOUT (CMS review) |
+| Late, 2025 to 2026 | W_TRACK, W_NONHELICAL, W_HNL, W_TIME, W_CHARM |
 
-## The style in one paragraph
+How to read the evidence:
 
-Each paper tells one story and repeats its key terms and numbers from the abstract to the conclusions. It leads the reader from the familiar to the new: the field, how the current approach works, what is missing, why the gap can be closed now, and then "In this paper, we". Inside the paper, the reader sees the whole plan before its parts and the easy case before the hard one. Every section, paragraph and sentence starts by saying what it is about. Sentences are of medium length, but the subject and verb come first, and each sentence makes one claim. Results are numbers set against a baseline, with their conditions attached. Figures carry the evidence: the text states the claim and points to the figure, and the caption explains every line, color and panel.
+- "13 of 17" counts papers; a rate is per 1,000 words of running text unless stated otherwise; "judgement" marks a statement that rests on reading and no count.
+- The early papers predate any help from a language model and the letters passed collaboration review; the late papers may have had such help. A habit is established practice only if the early papers or the letters show it; one that rests on later papers is marked.
+- Every range describes the corpus. None is a quota, and no sentence is changed to move a statistic: a text edited toward the middle of every range would itself read as machine-made.
+- Quotes are verbatim LaTeX from the arXiv sources (white space collapsed, "[...]" for a cut), cited [TAG:line]; `references/corpus-and-measurements.md` names the file behind each tag. An example marked "invented" uses a made-up study and numbers, which never go into a user's text.
+- Frankenthal's own voice rests on A_SAC and A_PROC; in his collaboration documents his habits cannot be told from house style.
 
-## Seven principles
+## 2. The shared core: eleven principles
 
-### 1. One story, told early and echoed everywhere
+Both groups follow these principles in early and late papers alike unless a line says otherwise; section 3 lists where the writers differ.
 
-*Why:* readers decide from the abstract whether to read on, and they remember one sentence afterwards. When the title, abstract, introduction and conclusions repeat the same key phrase and the same numbers, readers can check that the paper delivered what it promised.
+### Architecture
 
-- Write the story in one sentence before drafting anything: *We show that [idea or method] [does what] for [object], by [number] compared with [baseline], [condition].*
-- Before any formalism, name in plain words the one assumption or trade-off of the standard approach that your paper changes. Then repeat that contrast, with the same key word, in the abstract, method, key result and conclusions. TRACK's method lets one "optimize directly for the true targets" [TRACK abstract s7], while traditional fitting "optimizes a proxy based on the distance between the track and the hits" [TRACK abstract s8]; the word *proxy* returns in Sec. V and the conclusions. TIME's contrast is the assumption that signals are constant in time. CHARM's is the trade-off between background reduction and tagging efficiency, which becomes its figure of merit.
-- Plant the title's key phrase in the introduction's question or contribution (3/5 papers).
-- Keep names, numbers and conditions identical in the abstract, body and conclusions. The corpus slips here: TOP's conclusions change the mass range given in its abstract.
+#### 1. Let the order follow dependence, and set the yardstick before the first result
 
-### 2. A funnel that turns on a gap, an enabler and "In this paper, we"
+*Why.* A reader can follow a step only if nothing in it is still to come, and judge a number only against something already in hand.
 
-*Why:* a reader accepts a new study only after seeing what is missing and why it can be done now. A bare gap invites the reply *perhaps for a good reason*.
+*How.*
+- Order the sections so that each uses only what earlier ones built: problem, data, method, results in a method paper; model, selection, meaning of the limits in a proposal; the order of the work in a detector paper.
+- Before the first result value, define the yardstick the results are judged against: the metric, the baseline (run on the same sample with the same settings) or the requirement as a number. The baseline keeps one name.
+- Show the map before the parts: a count, a formula or a list that the next paragraphs fill in.
+- Define each term at first use, in apposition, a parenthesis or a "where" clause, without a notation section. Lead into a displayed equation with what it computes; follow it with "where" for the symbols and one sentence on what its values mean.
+- Name the results section for its content ("Performance", "Interpretation"). What a section called Limitations, Related work or Outlook would hold goes where it is used, unless the venue asks for such a section.
 
-- All five introductions make the same moves, in nearly the same order: territory, then how the status quo works, then the gap, then the enabler (why now or why here), then "In this paper, we ...", then a roadmap. (TRACK states its gap before the status quo's mechanism.) Optional moves are an explicit question (CHARM) and a preview of the results (HNL, TRACK).
-- About two-thirds of the intro's words come before "In this paper" (56–74% in four papers). Typical length: 5–6 paragraphs of about 3–5 sentences each, 330–600 words in all. A broad first sentence is fine, but narrow to the paper's territory within one or two sentences.
-- Open each intro paragraph by picking up the end of the one before: its key noun, a summary noun, or a *However* that answers it. All 13 paragraph breaks before the contribution do this, so no intro needs *Moreover* or *Furthermore*. For example: "Searches for new physics in interactions involving top quarks benefit from both motivations." [TOP Intro ¶2] *In this paper, we* marks the turn.
-- Credit the closest work first (5/5), then name the one thing it did not do: "ATLAS studied the tγ final state [14], but did not examine the invariant mass of the system." [TOP Intro ¶4]
-- State the gap as a measured fact, often in the present perfect and turning on *However*: "However, the fitting problem has received significantly less attention." [TRACK §I ¶2] Keep absolute claims for facts a reader can check: "However, no dedicated search for dijet resonances containing charm-tagged jets has been performed." [CHARM abstract s2]
-- Give the reason for the gap, then the enabler: "Historically, charm identification was too inefficient" [CHARM §I ¶2], then "However, dedicated charm taggers have since improved substantially" [CHARM §I ¶3].
-- Optionally turn the gap into a question that the conclusions answer: "This raises the questions: what level of performance is necessary to open the era of charmed dijet resonance searches?" [CHARM §I ¶4]
-- Announce the contribution with *In this paper, we* + one verb, built from the gap's nouns. Enumerate when there are several items: "In this paper, we (i) model current charm-tagging performance in a dijet resonance search to predict the charm-tagged background, (ii) explore the sensitivity of LHC datasets to resonances decaying to charm pairs ... and (iii) explore the performance required to allow for dedicated charm-tagged dijet searches." [CHARM §I ¶5]
-- End with a roadmap that gives each section one clause with an action verb. The best clauses state the finding: "In Sec. VI, we show that these same measurements may be used to determine if an HNL is a Majorana or Dirac fermion." [HNL §I ¶11]
+*Evidence.* The metric precedes the first result in all six ML-method papers; a map before the parts in at least 11 of 17; definitions at first use in 17 of 17; no heading of 187 is "Limitations", "Related work" or "Outlook".
 
-### 3. Overview before detail, easy case before hard case
+#### 2. Open each unit on its purpose or a bridge, and close it on a verdict or a hand-off
 
-*Why:* a reader can place a step only after seeing the whole plan, and can trust a hard case only after seeing the method work on an easy one.
+*Why.* Readers skim first and last sentences; when these say what the unit is for and what was learned, the skim gives the argument.
 
-- Show the whole pipeline once, early: one master equation with its ingredients listed, or a flowchart. CHARM writes the tagged spectrum as one equation, then lists what it needs: "Predicting the charm-tagged fraction κ requires (i) a model of the flavor fractions of the QCD background as a function of jet pT" [CHARM §II ¶3]. Later sections fill in each ingredient.
-- Say how many things are coming, then name them: "The tracking task has two distinct steps, finding and fitting." [TRACK §I ¶2]
-- Climb a ladder of cases and say so aloud. Examples: known oscillation, then learned oscillation, then sidebands in time [TIME §IV]; Gaussian noise, then skewed noise [TRACK]; a benchmark with about 8600 events, then one with only 80 [HNL]. HNL turns to the hard case with "Of course, HNLs may be discovered with significantly fewer events." [HNL §I ¶6]
-- Open each harder case with the limit of the one before, and name what carries over: "The above analysis requires knowing the time dependence in advance" [TIME §IV B ¶1]. TOP is the exception: it runs two parallel channels with one shared template, not a ladder.
-- Work one benchmark point fully, then scan.
-- In a phenomenology paper, treat the model as a vehicle. Say once which of its features the results use and how far the results reach, and cut model detail that no result uses: "Whatever the origin of this interaction, we use the time-modulation that it predicts" [TIME §II ¶3].
-- Validate on a known answer before making the new claim, in one main-text sentence: "For a signal of a narrow Gaussian, our machinery recovers the ATLAS limits on the same signal shape [23] to within 10%; see Appendix A." [CHARM §II ¶6]
-- The main text holds the claim and the verdict of each check. Appendices hold the variations, and each appendix is cited where it is needed, together with its verdict: "several variations on these assumptions are also explored in Appendix D, and do not qualitatively impact the conclusions." [CHARM §IV ¶4]
+*How.*
+- A section opens on its purpose, a bridge from what is in hand, or its object (general context and then a turn is a W habit, not a need), and closes on a verdict, a number against its baseline or requirement, a caveat or a hand-off. If it stops on a setting or a bare pointer, move the setting inward when a verdict or a hand-off can come last; otherwise leave the order and ask.
+- A paragraph opens on its subject or its case ("In the 3-body case,") and has one job; a connector opens it only for a real turn.
+- No recap and no moral: the established closing sentence adds a comparison, a number or a cause.
+- Units are linked by a carried noun, each opening on what the last produced; a plan sentence goes only to a section of three or more parts, a locator ("described above") only where a reader would otherwise search.
+- In the introduction the gap is one plain sentence at a paragraph edge, and the contribution one sentence that a skimming reader finds at once (section 5 gives the order of jobs).
 
-### 4. Every unit opens with its job
+*Evidence.* Of 74 body sections, 59 open on a purpose, a bridge or the object, and none closes on a recap; a gap in 16 of 17 introductions; "In this paper (Letter, report), we" opens the contribution in 14 of 17.
 
-*Why:* readers skim first sentences. If each section and paragraph states its job up front, the skim alone gives the argument.
+*Example.* A verdict: "Nevertheless, this separation resolution already meets the PADME tagging requirements." [A_SAC:447]
 
-- **Sections** open with a purpose or a bridge from what we now have to what we need next: "With a model of the jet flavor and momenta in each bin, predictions of the tagged spectrum require a description of the tagging performance." [CHARM §IV ¶1] A results section can open as a small abstract (what the baseline assumed, what we do here, what we find, and why): "Their analysis assumes no intrinsic time variation in the signal. In this section, we reinterpret their search and apply it to a time-varying signal. We find tighter limits than those placed on models in which the signal is uniform in time." [TIME §III ¶1]
-- **Paragraphs** do one job, stated in the first sentence. They end on the payoff (a mechanism or a number) or a hand-off. None of 40 sampled paragraphs ends on a summary sentence. A results section likewise ends on its headline number or its reason; state caveats where they bite, before that last payoff.
-- A section that opens with its headline number must still define the metric at first use, in the same sentence or the one before (*the PU rejection, the inverse of the fraction of pileup jets that pass, rises from 12 to 45*).
-- **Sentences** name their case first when several cases are in play: "In the skewed noise model, the difference in the approaches becomes apparent." [TRACK §V ¶4] This is how readers keep their place: about one sentence in eight opens this way.
-- Put the reason in the same sentence as the choice: "This definition is used to allow direct comparison with ATLAS results." [CHARM §III ¶3]
-- Put the justification where the doubt arises, not in a pile of caveats at the end. Fence the scope where a simplification is made ("for simplicity", "As a simplifying assumption"). Answer the obvious objection where the reader will raise it ("Of course, ...", "In practice, this is not a limitation").
-- Before your choice, give the usual way (or the ideal case) and its concrete cost here, then *Instead*, your choice. When a result is weak or surprising, diagnose it before the fix, and let the diagnosis motivate the next step.
-- Give each mechanism in words or a picture before its equation. Then present the equation as a sandwich: what it computes, the display, the symbols (*where ...* or *Here, X is ...*), then what it means. For example: "A value of G > 1 indicates a gain" [CHARM §IV ¶8]. Define the figure of merit by name: "The figure of merit is G, the relative gain in limits on the product of the cross section and branching ratio" [CHARM §IV ¶7].
+#### 3. Give each choice its reason in the same sentence, and each caveat its place, once
 
-### 5. Plain sentences: subject and verb first, one claim each
+*Why.* A choice without its reason looks arbitrary; a caveat far from its number leaves it unqualified, and one repeated in full reads as nervousness.
 
-*Why:* readers hold the subject in memory until the verb arrives. An early verb and one claim per sentence keep that load small, which matters for the many readers who are not native English speakers.
+*How.*
+- Put the reason in the sentence of the choice, leading ("To ...,") or trailing ("as ...", "since ..."); a cut may carry its price there. A rejected option gets one sentence with its reason.
+- Gather the settings (generators, versions, object cuts, training) into one paragraph or table per set-up section, so that none stands between a claim and its evidence; beside a result stays only the setting it depends on.
+- State a caveat where the assumption is made, in one clause or sentence, with what still holds when the authors say so. A minor caveat appears once; the principal one may return as a clause in the abstract or introduction when the headline depends on it, and as one sentence in the conclusions, never in full twice.
+- Give the verdict of each check in the main text in one sentence; the full check may sit in an appendix, cited where it is needed with its verdict.
 
-Measured on 985 prose sentences from the five papers:
+*Evidence.* The reason stands with the choice (W_MONOW leaves four settings bare) and the caveat at its assumption in all 17; rejected options in at least 7 of 17; nine of twelve W conclusions name a limitation, no F conclusion does.
 
-| Measure | Corpus value |
-|---|---|
-| Median sentence length | 23 words (papers 22–26) |
-| Sentences over 40 words | about 11% |
-| Position of the first finite verb | median word 5 |
-| *we/our/us* | 13.6 per 1,000 words |
-| Sentences with a passive | 40% in body text, 18% in abstracts |
-| Plain verbs (*use, show, find, estimate, ...*) vs. *utilize/leverage* | 462 vs. 5 |
-| Semicolons; dashes | 2.2; 0.3 per 1,000 words |
+#### 4. Build a results passage from a reference point to the headline, its cause, the harder cases and the failure
 
-So the target is medium-length sentences with a fast start, not choppy ones. When simplifying, split a sentence where it holds two claims rather than chopping everything short.
+*Why.* A reader believes a headline after seeing the method reproduce something known, understands it with its cause, and trusts the authors after seeing where the method stops working.
 
-- Open with a short subject the reader already has: the object just named, a summary noun (*These shortcomings*) or the case in hand. Reach the main verb by about word 5, and end on the new point. Keep an opening phrase to about five words ("In this section,", "For long oscillation periods,").
-- Make one claim per sentence, and join a trade-off with *but*. When a sentence must be long, give it visible structure: (i)/(ii)/(iii), *respectively*, or a semicolon between parallel clauses. Split anything over 50 words that is not a marked list or a display.
-- Mark each cause with one plain word (*because, due to, so, therefore*), and write a contrast as two clauses of the same shape (*but, while, rather than*), so only the contrasted words differ.
-- Use short sentences (12 words or fewer) for setup, status and takeaways: "These questions are unanswered in the literature." [CHARM §I ¶4]
-- Use *To [purpose], we [verb]* for choices and *we* + an active verb for results (*we consider, we find, we estimate, we show*). Use the passive to record a tool and its settings ("Jets are required to have ..."). Never write *It was found that*. Use the present tense for what the paper does and finds, and the simple past for a named earlier study (*ATLAS studied ...*).
-- Use plain verbs: *use, study, find, show, estimate, predict, compare, measure, test*. Avoid *utilize, leverage, facilitate, elucidate, delve, showcase, underscore, pivotal, paves the way*.
-- Use few connectors, and plain ones. *However* is almost the only contrast word. Use *so* or *therefore* inside the sentence, *To* + verb for purpose ("To predict the charm-tagged spectra, we apply ..."), and *First/Then/Finally* only for real sequences. *Moreover, Furthermore, Thus, Hence* and *Also* together open 4 of 672 sentences. Cut *It is worth noting that*, *In order to* and *the fact that*.
-- When *This* points back to more than the last clause, add a noun ("This approach", "These sensitivities").
-- Define a term where it first appears, in apposition or as *Long Form (ACR)*: "sterile neutrinos, fermionic gauge eigenstates with no SM gauge quantum numbers" [HNL §I ¶2]. Then never rename it. In the corpus, the term a paper is about never varies. Where secondary terms drift (TOP has eight names for its heavy quark), readers wonder whether they are different objects. Introduce each tool with a noun that says what it is (*the pyhf package*, *the GN2 tagger*), and never open a sentence with a symbol or a numeral.
-- Prefer a period. Avoid em-dash asides, nested parentheses and semicolons used as commas.
+*How.* The parts of a results passage, in the order the corpus most often has them. When drafting, keep this order where the material allows; in a polish, check that the parts are present and no reference point follows its headline, and do not reorder a passage that already argues.
+1. A reference point: a baseline, a known answer or a validation.
+2. The headline against that reference point, with its condition.
+3. The cause at once, in the same sentence or the next.
+4. Harder cases as a ladder, one change per step; a scan is told regime by regime along its axis.
+5. The weak or failed case, stated flat, with its cause.
+6. Robustness checks, each opened by its question and closed by its verdict.
+7. The limit of the result, last.
 
-### 6. A result is a number with a baseline and a condition
+*Evidence.* A reference point before the headline in 13 of 17; the cause at once in every paper; a ladder in at least 9 of 17, early papers among them.
 
-*Why:* a number without a baseline cannot be judged, and a condition placed far from its number gets lost when the result is quoted.
+### Voice
 
-- Let one sentence carry the number, its unit or CL, the baseline and the condition: the sensitivity "can be up to a factor of two stronger compared to one that does not use time information" [TIME abstract s5].
-- Build the baseline with your own machinery, switching off only the new ingredient, so that shared biases cancel (4/5): "Limits from the untagged and tagged spectra are computed with the identical machinery" [CHARM §II ¶8]. Choose the comparison that isolates the claim, not the one that gives the largest factor. When a headline gain combines several new ingredients, split it by ingredient with the controls the author has (how much comes from the new network, and how much from the added information).
-- Compare with *a factor of N*, *N times* or *N% versus M%*, and say which direction is a gain: "The NN has classification accuracy of 96.2% versus 85.6% for the LS pipeline." [TRACK §VI ¶6] Do not describe one number both ways: TIME calls the same limit ratio *a factor of two* in one section and *50% stronger* in another.
-- Give the mechanism right after the number: "The improved limits are primarily due to concentration of the signal in time, allowing for higher signal-to-background ratios." [TIME §III ¶1]
-- Give the realistic number first and the bound second. If the result needs a future improvement, give today's value and the improved one, each with its assumption.
-- Match the verb to the strength of the evidence (*exclude, reject, favor, disfavor*), and use one verb per number in the text, caption and abstract. State computed numbers flatly, use *can* or *would* with *expected* for projections, and hedge with *may* or *could* only for physics possibilities and future work. Only 6 of 68 modal hedges in the corpus touch a paper's own result. Calibrate with conditions instead: "in the simulated setting described here" [TRACK abstract s10].
-- State a weak or negative result plainly, then explain it ("modestly better sensitivity than the untagged search" [CHARM §V ¶3]).
-- Name the principal limitation in a plain sentence, then say whether the result survives it: "The principal limitation to our study is the lack of published pT-dependent charm efficiency" [CHARM §V ¶7]; "Our conclusions are quantitatively sensitive to these assumptions, but survive under the variations we explore." [CHARM §V ¶7]
+#### 5. Let the length of a sentence follow what it carries
 
-### 7. Figures carry the evidence
+*Why.* Prose reads as stiff when the verb comes late under a pile of nouns, as a school essay when each fact gets a sentence, and as machine-made when lengths alternate by rule.
 
-*Why:* many readers look at the figures before the text. A figure must say what it shows on its own, and the text must say what to see in it. Otherwise each reader draws a different conclusion.
+*How.*
+- A claim with its reason, condition or consequence is one sentence: one main clause, reached early, plus one qualifier, lengthened by coordination, a parenthesis, a fronted clause or a real list. No length is a target (`references/voice.md` describes the corpus).
+- A short sentence states a thesis, a verdict, a bare fact on which the argument turns, a name or a decision. Many paragraphs have none: add none for effect, and lengthen none that does such a job.
+- Do not vary lengths for their own sake; four sentences of 15 to 18 words make a normal paragraph. Variation by rule shows as short, long, short while the load stays the same. Section S of the checker sets the draft's monotony index beside its value after 300 shuffles of its own sentences; when the draft lies below every shuffle, test each short sentence of the alternating paragraphs against the jobs above and join to its neighbour one that only announces or holds half a claim. If all pass, leave the text and say so.
+- Bloated prose (a late verb under a pile of nouns, "is accomplished through" plus a noun of action, a passive in every sentence): put the actor and the verb first and give the rest as one reason.
+- Choppy prose (short sentences inside an argument, each holding one fact): join a fact to its reason or to the next step, never two unrelated facts. A causal word ("so", "as", "because") asserts a link: add one only where the draft states the link or no other reading is possible, and list it in the report for the authors. An inventory of cuts, settings or steps becomes one or two sentences joined by commas and "and", with no causal word. Every value stays; `references/voice.md`, section 2, shows invented repairs of both kinds.
 
-**Design**
-- Make the first figure a schematic of the idea, before any data plot (4 of 5 papers).
-- Plot the figure of merit as a ratio to the baseline, with a break-even line at 1. Put the baseline, the new method and a bound (an idealized method or "approximate ceiling") on the same axes, so the gain has a scale.
-- Give each factor one visual channel, and state the mapping once: "color denotes the flavor and line style the scenario" [CHARM Fig. 11 caption]. Keep each method's color fixed across the whole paper.
-- Paired panels change one condition and share the scale. Stacked panels put the mechanism on top and the payoff below. Print the condition on the panel itself, such as *Z′→cc̄, 2.0 TeV, 1+2 tag fit*.
-- Draw the uncertainty that drives the conclusion. Use tables for numbers readers will quote and figures for trends.
+*Evidence.* Quartiles of sentence length 16, 22 and 30 words (W) and 17, 23 and 30 (F); neighbours as alike as after shuffling, or more, in 14 of 17 papers; runs of three short sentences, 0 to 4 per paper, sit almost only in roadmaps and inventories.
 
-**Captions** (64 of 67 open with a noun phrase; median caption sentence 18 words; almost never *we*). Give the jobs in this order:
-1. The quantity and its variable, as a noun phrase: *X versus Y*.
-2. The conditions that set this plot apart (sample, benchmark, luminosity, working point, and any log axis or object definition the author gives), so the caption stands alone.
-3. An encoding key right after each noun it decodes: "CATHODE learned time score (solid blue) compared to the true temporal modulation (dashed orange)." [TIME Fig. 5 caption]
-4. A panel map that matches the artwork: *Top: ... Bottom: ...* or *Left, ...; right, ...*.
-5. The point or a reading rule: "A ratio greater than one indicates the tagged search is more powerful (smaller σ)" [CHARM Fig. 3 caption]. For a main-result figure, also give the headline number in the caption, so the figure stands alone (6 of 11 HNL captions do). A diagnostic figure can carry a reading rule instead. Never let neither the caption nor the text carry the takeaway.
-6. If needed, one guard against a likely misreading: "The background is time-independent, wiggles are statistical." [TIME Fig. 3 caption]
+#### 6. Reason physically in plain words, and say plainly what failed
 
-Name curves by line style or label rather than by colors nobody has chosen yet, and avoid cosmetic placeholders such as *[color?]*; one note to the author about styling is enough.
+*Why.* A physicist's text is reasoning that the reader can check: what the particle does, how large the effect is, why a choice was made, what did not work.
 
-**Text–figure coupling**
-- Lead with the claim and point last (*...; see Fig. N*, *as shown in Fig. N*, *X is shown in Fig. N*). The figure is the grammatical subject in only 10 of 88 references.
-- To introduce a main-result figure, say what it plots, then say at once what to notice, regime by regime and in panel order: "Figure 3 shows the relative gain G versus mass for several working points, for Z′ and T signals. For the Z′, the ϵc = 0.6 working point has a gain greater than 1 across the full mass range; for the T, there is gain for lower masses." [CHARM §IV ¶9]
-- Cite every figure, table and appendix, in number order, on or before its page. In LaTeX, place each figure environment right after the paragraph that first cites it.
+*How.*
+- Make the particle, the signal, the detector or the method the subject of a plain verb, and follow it to the consequence; give estimates and orders of magnitude, with how good they need to be.
+- Say what failed, what was chosen empirically and what is not yet known: once, flat, with the cause.
+- Keep a judgement word (somewhat, slightly, comfortably, unacceptably, reasonable) beside its ground. A text without degree words or intensifiers reads as scrubbed: add none in a polish, and name the absence in feedback. When drafting, write the comparison and its number in place of a bare praise word on the authors' own result.
+- One frame carrying five results in a row is a table in prose: repair it by principle 10, and do not rotate frames to hide a list; parallel cases may keep a parallel form.
+- "We" is for what the authors chose, assumed, estimated, ran or found; elsewhere the thing is the subject, and the passive serves mechanics, never hiding who decided.
+- The present tells what the method does, what a figure shows and what a result is; the past, what was done once (a test beam, a training run, a failed attempt, a rule fixed before the analysis); the present perfect opens the conclusions. Do not change a tense that a draft uses consistently; the writers are not strict either.
+- When drafting, state the authors' measured results in the indicative, with one hedge on an uncertain statement (other people's physics, what was not computed, the outlook) and one approximator on a rounded value. In a polish a modal on a measured value stays and is a question for the authors.
 
-## How to work
+*Evidence.* Physical reasoning in 17 of 17; "order of magnitude", "of order" or O() in 12 of 17; words of failure in 14 of 17; may, might and could at 2.5 per 1,000 words in W and 0.8 in F; each habit attested early.
 
-### Step 0: find the story before touching sentences
+#### 7. Keep out the patterns that physicists do not use, and use the shared ones as they do
 
-Before drafting or editing, write down these five items. Show them to the user when you restructure or plan.
-1. The one-sentence story.
-2. The gap and the enabler.
-3. The ladder of cases, easy to hard.
-4. The figure that carries each claim.
-5. The headline number with its baseline and condition.
+*Why.* These patterns are what a reader now hears as machine text; some are absent from the corpus or rare, others frequent but carrying content, and the content is the test.
 
-If the user's material lacks a piece, such as a baseline for the headline number, ask for it or leave a visible placeholder like *[baseline?]*. Never invent it.
+*How.* Sort every suspect pattern into one of four groups.
 
-### Drafting from notes or results
-1. Build the skeleton: sections, each answering one question, and a figure list in story order (schematic, then inputs and validation, then main result versus baseline, then robustness).
-2. Draft the abstract and introduction from the templates below.
-3. Draft each body section: opener, overview, cases in ladder order, results with numbers and mechanisms, scope fences and caveats where they apply.
-4. Write the captions with the caption anatomy above.
-5. Revise with the checklist. For a long LaTeX or Markdown draft, run `python3 scripts/style_check.py draft.tex` and judge each flag yourself: the script is a smoke detector, not a style authority.
-
-### Editing a draft
-Work top-down: story, then structure, then paragraphs, then sentences, then words, then figures. Polishing sentences in a paragraph that should move is wasted work.
-1. Diagnose. Is there a one-sentence story? Are the gap, enabler and contribution present, in that order? Are the cases in ladder order? Does every paragraph open with its job? Are sentence length, verb position and connectors in the corpus range? Are terms consistent? Does every result have a number, a baseline and a condition? Are the captions complete?
-2. Rewrite. Keep every physics statement, number, citation and LaTeX command. Fitting a draft to the templates must not change what it claims (see *Rewrite without changing the claims* below).
-3. Reread each rewritten sentence against its source for meaning drift: who did what, the scope, the direction of an effect, the condition. Merging or splitting sentences is where drift creeps in.
-4. Return what the user asked for, in the order and format they asked for. By default: the revised text first, ready to paste, in the input's format; then the main changes in 3–5 bullets of one line each (about 15–20 words); then at most 3–4 short questions (see *Read it as a referee*).
-
-### Rewrite without changing the claims
-The templates (gap, enabler, a result with a baseline) tempt you to sharpen what the author wrote, whether you are editing a draft or drafting from notes. Resist that:
-- Keep the scope of every claim. If the draft says *these searches [9, 10] did not use the vertex time*, do not write that *searches* in general have not. Do not generalize from one example to a class: one autoencoder that failed does not make *unsupervised methods* prone to failure.
-- Never drop a claim because it lacks a number. Keep it, and mark the missing number (*improves the limit by [factor?] over cτ = [range?]*) or ask. Give each placeholder its own descriptive name; never use one letter for two quantities.
-- Do not write your own reading of an unstated baseline or condition into the text. Put it to the user as a question, or use a placeholder such as *[baseline: without the timing cut?]*.
-- Keep each statement at the author's level of certainty. An explanation the author offers as their interpretation becomes *We attribute this to ...* or *This is consistent with ...*, not *This is because ...*.
-- When the material gives no mechanism for a result, leave a placeholder in the text and offer your best candidate explanation in the notes, marked as a suggestion to confirm.
-- Define standard variables and tools at first use even when the notes do not (for example a pileup discriminant like R_pT), using the standard definition, and ask the author to check it.
-- Keep an author's claim that you doubt, and flag it in the notes; do not silently correct it.
-
-### Read it as a referee
-Style is half the job; the other half is what a referee will ask first. After the text, add at most 3–4 short questions, the most important first. Typical ones: a confound in the comparison (different luminosity, samples or training), an undefined reference point (what is *t* = 0?), the selection a quoted efficiency refers to, whether a difference is significant given its spread, and a missing baseline that would isolate the claim. When a quick estimate settles a point (a velocity, a scaling with luminosity), do it and give the result in the notes, not in the paper text.
-
-### Restructuring a project into a paper
-A paper *has no story* most often because it follows lab-notebook order: first we tried X, then Y. Reorder it around the question.
-- Lead with the claim that the evidence supports, and order the results as a ladder.
-- A dead end becomes one or two sentences of motivation or an appendix (*A natural first approach, X, sculpts the background because Y*).
-- Side studies (hyperparameter scans, other masses) become robustness checks: the verdict goes in the main text, the details in an appendix.
-- Null and closure tests become validation, placed before the main result.
-- Keep the evidence for the central claim, including the diagnosis behind it, in the main text; move only variations to appendices.
-- Give every figure a job in the storyline, and mark which figures exist and which need new runs. Drop or demote any figure without a job.
-
-### Captions and figure feedback
-Check each figure against the design rules and each caption against the caption anatomy. Name concrete fixes: which panel lacks a unit, which two colors encode the same thing, where a ratio panel or break-even line would make the claim visible.
-
-## Templates
-
-**Abstract** (5–8 sentences, about 100–240 words; when revising, stay near the draft's length). Keep the gap and aim sentences short, let the aim arrive within the first third, and let the result be the long sentence.
-1. Context (1–2 sentences): why this class of search or measurement matters.
-2. Status quo, described by how it works or what it assumes.
-3. Gap: *However, [X] has not been [studied / used / generalized].*
-4. Aim: *We [study / propose / characterize] [X] [for Y].*
-5. Method in one line: *Using [data, simulation or model], we [estimate / predict] [quantity].*
-6. Result: *[Quantity] [improves / reaches] [number and unit or CL] compared with [baseline], [condition].*
-7. Implication: *These results [provide targets for X / motivate Y].*
-
-**Introduction** (5–6 one-job paragraphs)
-1. Territory: what this class of physics or method does and why it matters.
-2. Status quo: how it works now, and its main challenge.
-3. Gap: *However, ...*, with the reason it has been left open (*Historically, ...*).
-4. Enabler: what has changed. Optionally: *This raises the question: ...?*
-5. Contribution: *In this paper, we (i) ..., (ii) ..., and (iii) ....* Optionally preview the headline number.
-6. Roadmap: *Section II describes ... Section III shows that ...*
-
-**Section opener:** *With [X] in hand, [Y] requires [Z].* or *[Previous work] assumes [A]. In this section, we [do B]. We find [C], because [D].*
-
-**Results paragraph:** *[Claim with number and baseline]; see Fig. N. For [regime 1], ...; for [regime 2], .... This is because [mechanism].* Or: *Figure N shows [quantity] versus [variable] for [cases]. [What to notice, regime by regime.] [Takeaway with number.]*
-
-**Caption:** *[Quantity] versus [variable] for [cases], [conditions]. Top: ...; bottom: .... [Solid/dashed, colors, bands mean ...]. [A value above 1 means ... / takeaway.]*
-
-**Conclusions** (3–7 short paragraphs)
-1. Re-establish the problem in one or two sentences, so the conclusions can be read alone.
-2. *We have [done X].* Give the headline number with the same baseline and condition as in the abstract.
-3. Give further results in ladder order.
-4. *The principal limitation is ...*, then whether the result survives it and what would remove it.
-5. The implication, one step wider than the results and aimed at a named reader. No paper writes *In summary* or *In conclusion*. A concrete recommendation is welcome: "Tagger development aimed at dijet resonances should therefore target the high-efficiency working points." [CHARM §V ¶5]
-
-## Guardrails
-
-- **Faithfulness first.** Never invent numbers, references, results, or citations. Keep the author's claims at their original strength. Where a template slot is empty, use a placeholder and say so.
-- **Reference examples are made up.** The *After* sentences in `references/` follow an invented study (a muon-spectrometer trigger for long-lived particles) with invented numbers. They show the target form only. Never carry their facts or numbers into the user's text, even when the user's topic is similar.
-- **Preserve LaTeX.** Keep `\cite`, `\ref`, `\label`, math, macros and symbols exactly. Change words, not notation.
-- **Language.** Write paper text in English. Write explanations, change notes and questions in the user's language; if the user writes in Chinese, explain in Chinese.
-- **Plain notes.** Explain changes in words the user already knows. Do not use this skill's shorthand (*enabler*, *ladder*, *pivot*, *one step wider*) without saying what it means. The text is the deliverable, so keep notes short. When the user asks for a list of changes, give one line per bullet. When the user sets no format, a few short bullets on the main choices and the open questions help more than either silence or an essay.
-- **References.** In paper text, leave *[ref]* placeholders for claims that need a citation. In your notes you may name standard references you are sure of (authors, year, title), marked *please verify*; never guess arXiv numbers or BibTeX keys.
-- **Do not copy the corpus's slips.** These include typos, a key object with several names, captions that contradict the artwork, uncited figures or appendices, numbers that drift between abstract and conclusions, a condition dropped from an abstract headline, *allows for* where *allows* will do, and the rare *it is worth noting that*.
-- **Style serves content.** These rules describe what made these papers clear. When a rule conflicts with clarity for a specific passage, choose clarity and say why.
-
-## Checklist before you return text
-
-- [ ] The one-sentence story is visible in the title, the abstract result, the intro contribution and the conclusions, with the same key phrase and numbers.
-- [ ] The intro runs territory, status quo, gap, enabler, *In this paper, we*, roadmap.
-- [ ] The overview comes before the details, cases run from easy to hard, and validation comes before the new claim.
-- [ ] Each section and paragraph opens with its job; paragraphs end on a payoff or hand-off.
-- [ ] Sentences: median around 20–25 words, the verb early, one claim each, few and plain connectors, no inflated verbs.
-- [ ] Every key object has one name, defined at first use; there is no acronym before its definition.
-- [ ] Every result has a number, a baseline and a condition; one number is not stated both as a factor and as a percent; verbs match the evidence; limitations are named plainly.
-- [ ] Captions: quantity versus variable, conditions, encoding key, panel map, point or reading rule.
-- [ ] Every caption matches the rendered figure (panels, colors), and every number in the text is read off the final figure.
-- [ ] Every figure, table and appendix is cited in order, and the text says what to see.
-- [ ] Nothing was invented, dropped, widened or reinterpreted; every rewritten sentence was reread against its source.
-- [ ] LaTeX is intact; the notes are short, plain, in the user's language, and in the format the user asked for.
-
-## Bundled resources
-
-This file is enough for a paragraph-level edit. For bigger tasks, read only the one or two references the task needs; each holds the full evidence, more examples, before-and-after rewrites and templates.
-
-| Task | Read | What it holds |
+| Group | Patterns | What to do |
 |---|---|---|
-| Title, abstract, introduction, conclusions, paper outline | `references/story-and-structure.md` | The story sentence, funnel, gap and enabler, abstract moves, the model as a vehicle, conclusions, the echo check |
-| Organizing a section, flow between paragraphs, equations | `references/layering-and-flow.md` | Overview first, case ladders, section and paragraph openers, connectors, cross-references, appendices |
-| Polishing sentences and wording | `references/sentences-and-words.md` | Measured norms, sentence shape, one name per object, definitions, results wording, hedging, voice and tense |
-| Figures, captions, results paragraphs, limitations | `references/figures-and-evidence.md` | Figure storyline, design rules, caption order, text–figure coupling, baselines and bounds, tables |
+| Not used | questions (one late paper); rhetorical triplets (none clear outside W_HNL); exclamation marks, contractions, direct address | Write none. In a polish, recast the sentence without them and keep its content. |
+| Rare in every era, the early papers included | stacked hedges (at most one per early paper, as in "suggests that the present setup might be suitable" [A_SAC:451]); a colon that delivers the finding ("SF57 offers a low light yield: in our preliminary tests, we obtained \SI{0.15}{\pe/\MeV}" [A_SAC:169]); a last sentence that restates the paragraph (4 of about 205 early paragraphs, 3 of 34 in the letters) | Add none. In a polish keep one that carries content; propose in the report, and do not make, the removal of a second hedge on the same claim. |
+| Absent from the early papers and the letters, so not certified as human practice | "not X but Y" and "not only ... but also"; a tail that comments on importance (", underscoring the importance of ...", from 2023 on); "plays a crucial role"; "It is worth noting"; "Additionally," as an opener; "Of course" and "in principle" (none before 2023); a benefit clause after every step of a procedure; an intensifier where a number is available; conclusions that open by restating the problem | Add none. For one that a draft has, take the action below. |
+| Used often, with content | a participial tail; "This" plus a noun; "rather than"; signposts; colons, semicolons, parentheses; words such as "powerful" and "robust" | Apply the content tests below. |
 
-- `scripts/style_check.py`: flags long sentences, late verbs, stock connectors, inflated words, hype, vague claims, undefined acronyms, term variants and figure-order problems in a `.tex`, `.md` or `.txt` draft (`-` reads stdin). It is worth running on drafts longer than about a page. The report explains each flag and its corpus basis, so there is no need to read `scripts/README.md`. Run `python3 scripts/style_check.py --help` for options.
+Actions for the third group, when a draft has one:
+- "Not X but Y" stays when X is a view that the draft or a cited paper holds, or when it states a real limit of scope ("Our result does not replace work by the experimental collaborations, but motivates further study." [W_MUONISO:217]); otherwise state Y alone.
+- Delete "Additionally," and "It is worth noting that" and keep the sentence; for "plays a crucial role", say what the thing does.
+- "Of course" stays when it grants an objection a reader would really raise, "in principle" when the obstacle follows, and a benefit clause when a reader needs it to repeat or judge the step. A tail on importance goes, or gives its consequence as a number.
+- An intensifier whose number a float holds stays, and the report proposes the number. Conclusions that open by restating the problem stay in a polish and are not written when drafting.
+
+Content tests for the fourth group:
+- A participial tail states a physical consequence, a trend, a number or a specification, as in a letter: ", highlighting the rapid decrease of the production cross section with \pttwomu" [A_ETA:142-143]. Delete one that says why the fact matters, or give the consequence as a number.
+- "This" plus a noun names what the previous sentence built ("This estimate"); break a chain of such openers by making the thing itself the subject.
+- "Rather than" opposes two options that were really on the table; it is rare before 2023.
+- "Furthermore," and "Moreover," exist in the early papers, and in A_PROC they were judged filler: add none.
+- A colon introduces a list, an equation or named objects (one that delivers a finding belongs to the second group); a parenthesis holds a definition, a specification or a short honest qualifier.
+- A praise word in the early papers is mostly a comparison ("more powerful than") or literal; a bare one on the authors' own result goes to the report.
+- Use plain verbs (use, show, find, estimate, measure, compare): "utilize", "leverage", "facilitate", "delve" and "showcase" occur 28 times in the running text, 21 of them in the review, and "It was found that" never.
+- Report a Unicode dash or typographic apostrophe in a LaTeX source (three late or middle papers, none before 2024), and change it only when asked.
+
+*Evidence.* No exclamation mark, contraction or direct address in about 105,000 words; the other rates are in `references/voice.md`. The eras differ in authors and genre too, so a difference between them limits what the corpus can certify and does not prove machine help.
+
+#### 8. Say each thing once, in the plain register of a paper
+
+*Why.* A draft that repeats every qualifier and narrates how its analysis was run reads as a log or a rule book, and the argument is lost among the safeguards.
+
+*How.*
+- State a qualifier once, then use a handle (a model name, "our benchmark scenario" [W_QUIRK:300]); captions carry the confidence level and the luminosity. A condition may give way to a handle defined earlier in the same section, but the first statement of a result, the abstract and the conclusions carry it in full, and a caveat is never replaced by a handle.
+- Narrate a procedure with its purpose ("To suppress top quark backgrounds, events are vetoed if" [A_IDM:95]). "Must" belongs to a cut, and each, every, always and never to real universals; a draft full of them reads as a rule book.
+- A statement about how the analysis was governed that bears on the validity of a result stays once, where it applies, without the register of a log ("What never changes").
+- Do not swing to the other side: a casual register, jokes, invented doubt, a dropped condition or unit and planted errors are not human voice, and none is a practice of the corpus.
+
+*Evidence.* A condition repeated in full (seven lines of W_HNL) was judged a weakness; no paper narrates when a choice was frozen or mentions a random seed, which is silence and not a rule.
+
+### Results
+
+#### 9. Let a value earn its place in the prose, and read every float
+
+*Why.* A sentence can carry one or two numbers and still argue. A paragraph that gives every case its value is a table written as text: the reader cannot compare the values, and the claim is lost among them. The float holds values better, and the prose is free to say what they mean.
+
+*How.* When drafting, a value enters a sentence when one of five things holds; otherwise it stays in the float, and the sentence gives its sign, its rank or its trend in words. In a polish the same reasons choose which values a sentence keeps, and "What never changes" in section 4 decides which may leave.
+1. The reader needs it to repeat or to judge a step (a cut or a setting, with its reason).
+2. It is a headline, with its condition and the baseline or requirement it is judged against.
+3. It gives the size of what a float shows, where the reading is a size: an end point, a plateau, a range or a ratio.
+4. It is itself the argument, such as the price of a cut.
+5. It stands in no float.
+
+- Read every float. After the sentence that introduces it, say what to look at and give its sign or trend against the named baseline in words, with its cause: that is what every float needs. Take at most one or two values from it, and often none (96 of 142 floats in the corpus give the prose no number); the headline needs its size. The pointer may come first ("Figure N shows X", "X is shown in Fig. N") or last, after the claim; a pointer with no reading is the fault to avoid.
+- Build a reading only from what the draft states. From a table you may state the sign or the rank that its cells show, marked in the report as a reading to check; from a plot use only what the text or the caption says, and otherwise ask.
+- A trend sentence in the corpus names the regime, uses a plain verb (falls, merges, remains, struggles) and gives the cause. These are its parts, in no fixed order and not all in each sentence. A word of size (somewhat, not quite) is the authors' judgement: keep theirs and add none.
+- Read a table as a whole in one sentence: the sign of every comparison and the largest gap, or the dominant row, or one rounded value per regime, or the single row that is the result.
+- End on the mechanism or on the number. Give a mechanism only if the draft gives one, and at the strength the draft gives it: "We attribute this to" does not become "because". A closing moral ("This highlights the importance of constraining the background model uncertainty in the signal region." [W_TIME:455]) is rare in the early papers and three to four times as frequent from 2023 on, the letters included (principle 7): add none.
+
+*Evidence.* Of 142 floats, 31 give the prose one or two numbers and 15 three or more; about six in ten of the 239 results paragraphs carry at most two quoted values. How many result numbers a paper states follows from how many results it has and whether it has tables (W_TRIBOSON, without tables, states 43); it is not a budget.
+
+*Examples.* A table of 32 cells in one sentence: "SAVAE performs better (a lower W-distance) for all training and interpolated geometries evaluated compared to GAAM, in some cases by two orders of magnitude." [W_CALOSIM:390] The fault: "Limits as a function of the $T$ mass are shown in Figure~\ref{fig:xs_limit_summary}." [W_TOP:281] is all that the text says of that paper's headline figure.
+
+#### 10. Repair a number list, and do not strip the prose bare
+
+*Why.* Values recited in one repeated frame hide the claim, because the reader cannot compare what the sentences list. The opposite fault, an adjective standing for a table, leaves a claim that nobody can check. The repair has to avoid both.
+
+*How.*
+- Recognise the list: a results paragraph that walks through models, bins or channels in one repeated frame and gives each its value. Reread a results paragraph with six or more quoted values, more than five per 100 words, or two or more values that carry an uncertainty; section E(a) of the checker lists them. This selects a paragraph for rereading and sets no limit: a paragraph of cuts or scan settings may rightly hold a dozen values.
+- List every value and where else it stands: a table and its row or a caption, with the same digits and uncertainty; a figure that prints it; or nowhere.
+- Keep in the sentences the headline, the baseline or requirement it is judged against, and the values a reader needs for the size of the result. The others may leave the sentence, or be said in words at a coarser precision, under the cases of "What never changes" (section 4); a value that stands nowhere else stays unless an exception there applies.
+- For each value taken out, keep its claim in words at the same strength: a clear effect keeps the plain indicative ("at every energy", "more than doubles"), a marginal one keeps its hedge ("consistent with zero", "within statistical uncertainties"). A word of size that you work out from the draft's values goes into the report with its arithmetic.
+- When the wording of a claim does not survive its own uncertainties (two values said to differ whose uncertainties overlap), leave both values with their uncertainties in the sentence and ask.
+- State the shared condition once at the head of the paragraph, and close on the mechanism if the draft gives one.
+- Avoid the opposite fault, the claim that cannot be checked: an adjective standing for a table ("and are quite poor" [W_NONHELICAL:268]), a gain that is never sized. One test covers both faults: for each result that the passage claims, can a reader say without the float how large it is and against what? If that needs the table, add the value that the draft's table holds; if the paragraph says it eight times, leave seven to the table.
+
+*Evidence.* A results paragraph with six or more values is in the top 15% of the corpus (36 of 239), and most such paragraphs hold scan coordinates and conditions; two or more values with an uncertainty stand in 8 of about 1,030 paragraphs.
+
+*Invented example* (a made-up test of a silicon timing sensor; no number is real; Table 3 of the made-up draft lists the five resolutions with their uncertainties, and none of them is a headline of the made-up paper). Before: "Table 3 lists the time resolution at five bias voltages, all at -30 °C. At 100 V it is (58.4 ± 1.5) ps, at 150 V (47.3 ± 1.2) ps, at 200 V (41.8 ± 1.1) ps, at 250 V (35.6 ± 0.9) ps and at 300 V (31.2 ± 0.8) ps. The requirement of 50 ps is therefore met from 150 V on and missed at 100 V. The resolution improves with voltage because the gain of the multiplication layer rises." After: "At -30 °C the sensor meets the 50 ps requirement from a bias of 150 V on and misses it at 100 V; see Table 3. Its time resolution improves from 58.4 ps at 100 V to 31.2 ps at 300 V, because the gain of the multiplication layer rises with voltage." This is case 1 of "What never changes": the three resolutions that leave the sentence, with their voltages, and the uncertainties of the two that stay, stand in Table 3, and the report lists each under "Moved and removed" with its row. The temperature and the requirement stand only in the text and keep their exact form. The after states no fact that the before lacks; it puts the verdict first and the cause beside the trend. The number-list repair in `references/results-and-figures.md` shows more examples.
+
+#### 11. Word uncertainties, comparisons, the headline and captions as the corpus does
+
+*Why.* A value with its uncertainty is something to look up; what the reader needs from the sentence is what the uncertainty decides. A headline that changes form makes the reader wonder whether there are two results.
+
+*How.*
+- Carry in the prose what the uncertainty decides: a verdict ("consistent with zero", "within statistical uncertainties") or a floor ("in excess of 5 standard deviations"). Where a value with its uncertainty stands in a sentence (a measured headline, or a value that stands only there), let the same sentence say what the uncertainty decides.
+- Show a difference as two values side by side, the baseline second, as a factor with its direction and its baseline, or as a relative change with both end points; the uncertainties stay in the floats and the verdict goes into the sentence. One exception: a paired difference whose uncertainty cannot be derived from the two values (the same events resampled for both methods, correlated seeds) may be printed with its own uncertainty, once, with what that uncertainty decides in the same sentence. The corpus has no such case, so no practice can be cited for it.
+- Give one ratio either as a factor or as a percentage, never both, and do not call a percentage a factor.
+- Choose how the headline is told and hold it: the same value in the abstract, the results and the conclusions, or words at both ends and the numbers in the body only. A headline rounded the same way in the abstract and the conclusions while the results give the full value is one form, not a drift (judgement). Every other number appears once, and the conclusions hold no new result number.
+- Write captions that describe: a noun phrase for what is plotted, the conditions, the key after each noun it decodes, the panel map, and where useful a reading rule or a limit of what is drawn. Add no result to a caption. A result that a draft's caption states stays there, and the report proposes moving it into the text; when the user asks for captions without results, it moves into the text after the pointer with the same statement and digits, and the report lists the move. In the F-own profile it stays. A statement made in both the text and a caption keeps both copies unless the authors agree to drop one.
+
+*Evidence.* A value with an uncertainty occurs 34 times in the running text of the corpus, and 11 of 17 papers have none; no paper uses "percentage points"; a percentage called "a factor" (two papers) and a headline that changes form (six W papers) are slips; results stand in captions systematically in two papers (W_HNL, A_SAC).
+
+*Examples.* "data-to-simulation ratio, $+0.088 \pm 0.077$, is consistent with zero." [W_CHARM:391] A reading rule in a caption: "Narrower curves indicate more precise measurements having accounted for systematic and statistical uncertainties." [W_UNCERT:316]
+
+## 3. Where writers differ
+
+Where the profiles differ, the skill does not average them. Choose the profile from the request: F-own when the user asks for Andre Frankenthal's style or writes with him outside a collaboration; F-CMS for a collaboration letter, where the collaboration's rules decide (passive abstracts, "we" rare, turns with "but" inside the sentence); W for the style of Whiteson's group or a paper with that group; otherwise the default, a paper by a few authors in a Physical Review journal. For a paper of another genre written with him, take his wording (lexicon, verdicts, entry to a figure, captions) from F-own and the abstract, roadmap, yardstick and conclusions from the genre. A thesis chapter follows the core; the corpus holds no thesis, so its length, detail and chapter roadmaps follow the university and the advisor. Journal and collaboration conventions win over every profile.
+
+| Point | W (proposals, ML methods) | F-own (A_SAC, A_PROC) | Default |
+|---|---|---|---|
+| Entry to a figure | pointer, then reading, or (W_CHARM, W_TRIBOSON) the claim, then "; see Fig. N" | the float or the plotted thing as subject, then one or two numbers read | pointer, then reading; "X is shown in Fig. N" fits every profile |
+| Turns | "However," opens the sentence | inside the sentence; "Nevertheless," plus the verdict after a caveat | keep the draft's connectors; add one only where the two sentences already state the turn in so many words, a concessive one only by the test in `references/profiles.md` |
+| "We" and the passive | "we" often, for choices, studies and findings | "we" in A_SAC and both abstracts, rare in A_PROC | "we" for choices, studies and findings, also in the abstract; the passive for mechanics |
+| Results in captions | none in ten papers; systematic in W_HNL | A_SAC in 5 of 20 captions | none (principle 11); in the F-own profile keep one the draft has |
+
+`references/profiles.md` compares the profiles on the other points (abstract, roadmap, conclusions, what a result is judged against), with the default for each, Frankenthal's lexicon and measured rates that describe the papers: do not edit a text toward a column. The default also asks no question in the introduction and puts semicolons only between parallel clauses or list items.
+
+## 4. How to work
+
+### Decide the task first
+
+Settle the task (polish, draft from notes, feedback, restructuring), its depth (next section), the profile (section 3) and the venue first.
+
+- Given one part of a paper, first read the abstract, the conclusions and every table and caption that the part cites, for the yardstick, the name of the baseline, the headline and where each value also stands. If they are not available, ask, and until then treat every value as standing only in the text.
+- When the user names a fault ("it lists numbers", "it sounds like a machine"), test the passage for it with the tests of this skill. If they do not find it, say in the report what they find and repair that; do not remove values that have earned their place to satisfy the wording of the request.
+
+### How far a polish goes
+
+A polish has two depths, and the request decides which.
+
+- **Light edit**, the default for a bare "polish", "improve" or "make this read better". Sentences may be reworded, split or joined, and may move inside their subsection. A sentence that introduces or reads a float may be added, built only from what the draft states. Values stay in the prose, and a number list is proposed for repair in the report. No sentence is cut and no table row is added.
+- **Full polish**, for requests such as "make it read as a physicist wrote it", "stop listing numbers" or "it sounds like a machine". Inside each subsection, paragraphs and sentences may be reordered, a passage may be rewritten result-first, sentences that only announce, restate or evaluate may be merged or cut (the voice pass below says which), and values may leave the prose under "What never changes". At this depth an edit that leaves in place the faults that the request names, or that the passes find, has not done the job; equally, a sentence that is already good stays as it is.
+
+At both depths, headings, floats, the order of sections and subsections, and every statement of substance stay. Every moved, merged or deleted sentence is listed in the report. Restructuring across subsections is proposed in the report and carried out only when the user asks for it. Change a sentence only for a reason you can name: it lists values that a float holds, it only announces, restates or evaluates, it holds a pattern that principle 7 says to change, it is written in the register of a log or a rule book, it repeats a frame or a qualifier, it belongs to a run of short sentences inside an argument, its verb comes late, or its paragraph does not show what it is for. A sentence with none of these stays word for word. Return about the draft's length, and say in the report when added float readings lengthened it.
+
+### What never changes
+
+These hold in every task and at both depths, because the authors have checked the content and an error that an editor introduces is one that nobody will look for. The reference files refer to this section for numbers and for statements about how the analysis was governed.
+
+**Numbers.**
+- The value of a number never changes. No digit, unit, uncertainty or sign of a value that stays in the text is altered, and no number is printed that the draft lacks (a difference or a ratio that you worked out, a value read off a plot). The headline values keep their exact form, uncertainty included, in every place where the draft prints them.
+- Case 1, a value that a table, a figure or a caption of the draft also holds: a table cell or a caption with the same digits and uncertainty, or a figure that prints the value. It may leave a sentence, or be said in words at a coarser precision ("about nine points", "roughly half"), when the sentence does not need its digits. The claim keeps its strength, and the report lists each such case with the place where the exact value stands (for a figure, name it: the checker cannot read figures and prints such a value as no longer printed). In the same way, the uncertainty of a value that stays in a sentence may be left to a float that gives the same value with the same uncertainty. Case 1 does not apply to a headline value.
+- Case 2, a value that stands only in the running text. It stays in its exact form, with two exceptions. (a) The authors agree to give it a home in a table: add the row, then treat the value as in case 1. (b) The user has asked for fewer exact numbers in the text ("stop listing numbers" is such a request) and the digits carry nothing for the claim (the precision is finer than the uncertainty, or the argument needs only the size): the value may then be said in words, and the report marks it "no longer printed exactly anywhere" so that the authors can restore it.
+- Never: a value deleted without a trace in the report; a rounding that changes a verdict (a difference that was "more than twice its uncertainty" is still said to be so, and a resolution of 49.6 ps beside a requirement of 50 ps does not become "about 50 ps"); a paired difference, or its uncertainty, removed when the values printed beside it cannot rebuild its verdict (principle 11); an invented value; a changed table cell.
+
+**Notation and terms.** A citation key, a label, an equation, a macro or any other LaTeX command stays as it is. A defined technical term is not swapped for a synonym, and variants of a term are not unified without being listed in the report.
+
+**Claims.**
+- The strength of a claim. A hedge ("about", "could", "is expected to") is part of the claim, and so is a praise word or "significantly" on the authors' own result: propose its removal in the report and leave it in the text. An explanation that the authors offer as their reading ("We attribute this to") stays at that level.
+- The scope and the subject of a claim: a statement about one case stays about that case, and about the same thing or person.
+- The place of a caveat beside the number or the claim that it limits; no paragraph break falls between them.
+- Nothing is invented: no number, baseline, requirement, reason, mechanism, citation, estimate or statement of what still holds. Where the style needs something that the material lacks, ask, or leave a visible placeholder such as [baseline?].
+- A number that looks wrong, and two numbers or two statements that disagree, are reported and left as they are.
+
+**Statements about how the analysis was governed.** The corpus papers do not narrate when a choice was frozen or who recorded what, and none mentions a random seed; that is silence, not a rule against such statements. A statement that bears on the validity of a result is part of the physics and is kept: a blinded or frozen test set, comparisons and criteria fixed before the test data were seen, a departure from that plan, a choice made on data that the result also uses. It stands once, where it applies, in plain words, as what was done and why, with the outcome before the criterion ("leads by X, where Y was required"), and in the past tense, like every decision taken before the test data were seen. What goes is the register of a log or a rule book: the same fact of freezing repeated at every result, a rule given a sentence of its own before each outcome, "we recorded", "as written", lists of thresholds that outnumber the results.
+
+**Conventions and clarity.** The journal's and the collaboration's rules win over personal style (`references/journal-style-aps.md` for the Physical Review journals). The principles of this skill describe what made these papers clear: when one of them would make a passage less clear, keep the passage clear and say why in the report.
+
+### Polishing: three passes, then the inventory
+
+Keep an untouched copy of the input and, for a draft longer than about a page, run the checker (section 7) to see which passages it lists. Then work in this order. A sentence in a paragraph that will move is not worth polishing, and a results sentence cannot be worded before it is settled which numbers it keeps.
+
+1. **Architecture pass.** Write a reverse outline (the role of each paragraph and its first words). Check that the yardstick is defined before the first result, that each section opens and closes as in principle 2, that every reason stands with its choice, that the settings are gathered, that every float is introduced and read, that the results passage has the parts of principle 4, and that each caveat stands once. Compare the headline in the abstract, the results and the conclusions.
+2. **Results pass.** List the values of each results paragraph and where else each stands. Choose the headline and the baseline or requirement it is judged against. Give each float a reading built from what the draft states. Recompute every derived statement (a difference, a ratio, "one third", "N times its uncertainty") from the values in the floats, and report one that does not follow or one value that stands for two quantities. Repair number lists as far as the depth allows (principle 10), and check the form of every comparison (principle 11).
+3. **Voice pass.** For each paragraph, say in one line what it is for, and restate its content for yourself in two or three plain sentences, as you would explain it to a colleague. A phrase of the draft with no counterpart in that restatement is a candidate to cut; a reason that the restatement needed and the draft lacks is a question for the authors. Merge into its neighbour a sentence that only announces, restates or evaluates (a generic lesson on why something matters), or in a full polish cut it, and list it in the report; a hand-off at the end of a section, a plan sentence at the head of a section with three or more parts, a verdict, and a sentence that says what a result implies for the experiment or the next step are not such sentences. Let length follow load (principle 5), run the audit of principle 7, and shorten what principle 8 names.
+4. **Inventory and reread.** Run `python3 -I -B scripts/paper_check.py --diff OLD.tex NEW.tex` and account for every line it prints: each value that left its place, changed or moved (one marked "NO LONGER PRINTED EXACTLY ANYWHERE" is undone unless the report names it as exception 2(b) or as a value that a figure prints), each table cell, citation, label, formula and hedge word, and each sentence that changed, moved, was cut, joined, deleted or added. Then reread each rewritten sentence against its source for drift in who did what, in the scope, in the direction of an effect and in the condition, and for the faults that result-first rewriting and moved values bring:
+   - a paired difference keeps its own uncertainty when the values beside it cannot rebuild its verdict;
+   - "unchanged", "the same" and "identical" join only identical values; otherwise write "nearly unchanged" or give both values;
+   - after any move, each pronoun, each "this" or "these" plus noun and each pointer to a float still finds its referent;
+   - a statement about one case stays about that case and keeps its subject;
+   - a disclosure of the order in which things were done stays attached to the result it qualifies;
+   - when a requirement is relative (A must fall less than B) and the text does not state B's outcome, the requirements come first and the outcome after;
+   - a rule fixed before the analysis is told in the past tense;
+   - two neighbouring passages do not open on the same long phrase: vary where it sits, not what it says.
+
+   `references/editing-and-reporting.md` explains each of these.
+
+Stop rules. Leave alone a sentence that already works. Do not move any count toward a corpus median, do not choose between two wordings by a statistic, and never report a statistic as a result of the polish. When you polish one part of a paper, do not change there a form that the rest of the paper also uses (a defined term, an abbreviation, a spelling); if such a form ought to change, propose the change for the whole paper in the report.
+
+The checker's path is relative to this skill's folder, and it reads LaTeX only: save pasted text as a `.tex` file in a scratch directory, or compare the lists by hand. In a repository, write the new version beside the authors' file unless they asked you to overwrite it, so that `--diff` has both.
+
+### Drafting from notes
+
+1. Collect the purpose in one sentence, the yardstick, the headline numbers with conditions and uncertainties, the floats and what each is to show, and the choices with their reasons, what failed and the limits. Ask for what is missing, or leave a named placeholder.
+2. Decide the tables first: values compared across cases go into a table, which you draft or describe, and the paragraph reads it.
+3. Outline by dependence (principle 1) and the results by the parts of principle 4; draft the abstract and introduction from the orders of jobs (section 5), then the sections, the captions, and the conclusions with the headline of the abstract. For a single section, steps 1, 2 and 4 apply.
+4. Check the draft against the notes: every number, unit and hedge of the draft is in the notes, and every number of the notes is in the text, a float or the report (as left out). Then run the three passes and the checker.
+
+A verdict that follows by arithmetic from two numbers of the notes (a value against a stated requirement or baseline) is written and listed in the report with the arithmetic; one that needs a judgement (agreement, significance) is asked. Return LaTeX unless the user names another format. From notes in Chinese, write the English directly in the patterns of this skill, not sentence by sentence; keep every symbol, number and unit and the certainty of each statement, explain and ask in Chinese, and check the traps that `references/editing-and-reporting.md` lists (一倍, 提高了 against 提高到, 以上 and 以下, 好于, 显著).
+
+### Giving feedback
+
+Diagnose, and rewrite only when asked. Check in the order of the passes and report by importance: three to six points, each with the passage, what the reader loses and the repair; then what works and should stay; then the questions a referee would ask. The report headings below are for edited text. A departure from a habit of the corpus is a fault only when you can say what the reader loses. Check a figure's design and caption against `references/results-and-figures.md`.
+
+### What to report back
+
+Return what the user asked for, in the order and format asked. By default return the text first, in the format of the input and ready to paste, then the report in the user's language, in plain words, without this skill's shorthand. "Moved and removed" and "Inventory" are complete compact lists; "Changes" and "Questions" are short.
+
+1. **Changes**: the main ones, one line each.
+2. **Moved and removed**: every sentence moved, merged or cut (a cut one quoted, with the reason); every value that left a sentence or was said in words, with where the exact value stands or "no longer printed exactly anywhere"; every caveat that changed place; every causal word added between sentences.
+3. **Inventory**: identical, or each difference with its reason.
+4. **Questions for the authors**: a choice without a reason; a number without a condition, baseline or uncertainty; a requirement without its outcome; a caveat without what still holds; numbers or statements that disagree; each verdict or word of size worked out by arithmetic; then the questions a referee would ask first.
+5. **Proposed, not done**: restructuring across subsections, new table rows, a number list left for a full polish, praise words to remove, changes of form for the whole paper.
+6. **Conventions**: each point where the journal or the collaboration overruled the profile; for an APS paper whose claims you drafted or revised, the reminder that substantive use of AI must be declared.
+
+## 5. Orders of jobs
+
+Each part of a paper has jobs to do in a usual order. The variants below are real; none is a template to fill in, and a draft that already does the jobs in another order is left as it is.
+
+**Abstract.** Jobs: the context or the object; what the usual approach assumes or cannot do; what was done and with what; the result against its baseline or requirement, with its condition; what follows. W_TIME is a funnel that turns on a gap: the field, the assumption of the usual searches, "However," and the handle that the assumption leaves unused, then "In this paper, we" with the headline as a factor. A_SAC puts the object first: the experiment, "We report here on" the measurements, the requirement as a number, "We find" the four results, one proposal. W_UNCERT states a thesis without numbers and keeps the numbers for the body.
+
+**Introduction.** Jobs, in turn: the territory; how the usual approach works; the gap; why it can be closed now; the contribution; where the profile has them, a preview of the result and a roadmap. The gap is one plain sentence that closes its paragraph: "However, the fitting problem has received significantly less attention." [W_TRACK:141] In W_MUONISO each paragraph opens on the last idea of the one before, so that "The limitation is that data are not labeled as prompt or not-prompt" [W_MUONISO:54] is answered by "We propose to overcome this limitation with {\it weakly supervised} learning." [W_MUONISO:56] A_SAC ends on six requirements in place of a roadmap. A roadmap that is kept has to agree with the headings; at least four W roadmaps do not.
+
+**Results paragraph.** A results paragraph does some of these jobs, seldom all: the pointer; what to look at; the trend; a value where the reading is a size; the cause; what it decides. A_SAC points first and then reads, with one number introduced by "we find" and the caveat with its mechanism; W_CHARM gives the finding and then "; see Fig. N"; W_TIME reads a scan regime by regime, each with its mechanism; W_CALOSIM reads a whole table in one sentence and puts no cell in the prose.
+
+**Caption.** Jobs: what is plotted, as a noun phrase; the conditions; the key after each noun; the panel map; a reading rule or a limit of what is drawn. A_PROC writes one phrase and one sentence; the letters define every symbol and panel.
+
+**Conclusions.** Jobs: what was done; the headline in the form of the abstract; where the profile has it, the principal limitation and whether the result survives it; one wider use or a concession; a concrete next step or the scope. A_SAC opens "We have characterized the performance of a prototype of the Small-Angle Calorimeter in the PADME experiment" [A_SAC:451] and repeats the four numbers of its abstract; W_CHARM names its limit: "Our conclusions are quantitatively sensitive to these assumptions, but survive under the variations we explore." [W_CHARM:326] The first sentence says what was done in 10 of 16 conclusions, among them all early papers and both letters; an opening that restates the problem occurs only from 2024 on. An outlook has to be concrete: in a commented-out draft of one W paper, a comment macro with the senior author's initials answers a vague future-work phrase with "\dw{such as?}" [W_CALOSIM:407].
+
+## 6. Checklist before returning text
+
+A "no" is repaired within the limits of the task or listed in the report; it is no reason to rewrite a passage that reads well.
+
+1. Can the paper's claim and its yardstick be said in one sentence, and do the abstract, the purpose sentence and the conclusions say it in one form?
+2. Is the yardstick defined before the first result value, under one name?
+3. Does each section open on its purpose, a bridge or its object, and end on a verdict, a caveat or a hand-off, with no recap and no moral?
+4. Does every choice carry its reason in its sentence, with the settings gathered so that none stands between a claim and its evidence?
+5. Does each caveat stand in full once, where the assumption is made?
+6. Does the results passage give a reference point before the headline, the cause at once and the failed case flat?
+7. Is every float introduced and read, in order, and is every appendix cited with its verdict?
+8. Does every value in the prose earn its place (principle 9), and is every value that left a sentence listed with the place where it still stands?
+9. For each result that a passage claims, can a reader say without the float how large it is and against what?
+10. Where a value with its uncertainty stands in a sentence, is it a headline or a text-only value, and does the sentence say what the uncertainty decides? Is each difference shown as two values or a factor, or, when paired, with its own uncertainty?
+11. Do the captions describe what is plotted and how to read it, and does the text carry every result?
+12. Does the length of each sentence follow from what it carries, with no run of short sentences inside an argument, no late verb and no lengths varied for their own sake?
+13. Is the text free of the patterns that the corpus does not use, and does every pattern of the other groups pass its test?
+14. Is each qualifier said once, and is each statement about how the analysis was governed made once, where it applies, without the register of a log?
+15. After every rewrite and move, does each pronoun and pointer find its referent, do words of identity join only identical values, and does each statement keep its scope, its subject and its tense?
+16. Is the inventory accounted for, is nothing invented, is every move and cut in the report, and were the journal's or the collaboration's conventions followed?
+
+## 7. Bundled resources
+
+This file is enough for a paragraph-level edit. For a polish of one section, read also `references/editing-and-reporting.md`, and when the section reports results, the number-list repair and the results pass of `references/results-and-figures.md`; where a pass is described in two files, `references/editing-and-reporting.md` decides. Open the others only to settle a named point: `references/architecture.md` (outlines, introductions, structure), `references/voice.md` (stiff, choppy or machine-sounding text), `references/profiles.md` (a named writer, a collaboration letter), `references/journal-style-aps.md` (Physical Review style), `references/corpus-and-measurements.md` (tags, counts, slips of the corpus).
+
+`scripts/paper_check.py` (version 1.1) measures a LaTeX draft and lists passages for a second look; run `python3 -I -B scripts/paper_check.py main.tex` on a draft longer than about a page (it follows `\input`). Its report: S, the draft beside the corpus ranges and its monotony index beside the value after 300 shuffles; A, the running text as read; B, quoted values; C, rhythm; D, patterns; E, passages to reread (number lists in E(a), the register of a log in E(g)); F, headline numbers; H, acronyms, references to floats, captions, term variants and the share of passives. `python3 -I -B scripts/paper_check.py --diff OLD.tex NEW.tex` prints G: G1 every value that left its place, changed or moved, with a status such as "still in a table or caption" or "NO LONGER PRINTED EXACTLY ANYWHERE"; G2 table cells; G3 citation keys, labels and formulas; G4 hedge words; G5 words per section; G6 every changed, moved, cut, joined, deleted or added sentence, old above new. The exit code is 0. The checker judges nothing: a flag asks for a second reading, a value inside a corpus range proves nothing, and figures are not read. `scripts/README.md` gives all options and the counting rules.
